@@ -11,6 +11,7 @@ A static, GitHub Pages-ready arcade website using the existing PHANTOM WORLD cod
 - `script.js` — guest profile, local progress, XP/levels, coins, streak, daily mission, achievements, procedural background music, sound effects and game logic
 - Four playable games: Tic Tac Toe (2-player and Easy/Medium/Hard/Phantom computer), Phantom Snake, Memory Vault and Reaction Rush
 - `supabase/schema.sql` — optional starter database schema for profiles, match history, friendships, multiplayer invites and a leaderboard view
+- Instagram footer link to `@xabhi.xvn`
 - `.nojekyll` — GitHub Pages helper
 
 ## Run locally
