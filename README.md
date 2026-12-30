@@ -54,3 +54,11 @@ Background music and effects are generated with the browser Web Audio API. Brows
 - HTML structure checked for expected page/game elements
 
 A full interactive test in every browser/device has not been performed. Please test the published site on mobile and desktop before announcing it as production-ready.
+
+
+## Multi-page navigation and Ludo update
+- The navigation now has separate page routes: `?page=home`, `?page=games`, `?page=profile`, `?page=leaderboard`, `?page=friends`, `?page=store`, and `?page=settings`.
+- Added Phantom Ludo as a fifth playable game. It supports 2–4 local pass-and-play players, dice rolls, six-to-enter, captures, safe squares, extra turns on six, and a finish condition.
+- The home soundtrack is an original generated synth melody with a longer melodic phrase, soft chord layers, and a steadier pulse. It is not a commercial song or copied track.
+- Browsers may block audible autoplay until the first tap/click. The sound button remains available in the top navigation.
+- Leaderboard, friends, and store pages are UI foundations; global rankings, online friends/multiplayer, and purchases are not live without backend services.
