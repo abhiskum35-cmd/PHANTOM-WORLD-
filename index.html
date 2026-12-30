@@ -1,99 +1,80 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#090909">
-  <title>PHANTOM WORLD — Enter the Unknown</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08070c">
+<title>PHANTOM WORLD — Enter the Unknown</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="intro-screen" id="introScreen" aria-label="PHANTOM WORLD intro">
-    <div class="intro-rings"><div class="intro-sigil">P</div></div>
-    <p class="intro-kicker">A NEW REALM AWAKENS</p>
-    <h1>PHANTOM <em>WORLD</em></h1>
-    <p class="intro-tagline">ENTER THE UNKNOWN. RULE THE GAME.</p>
-    <div class="intro-loader"><span></span></div>
-  </div>
-  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
-  <header class="topbar">
-    <a class="brand" href="#home"><span class="brand-mark">P</span><span>PHANTOM<span class="gold"> WORLD</span></span></a>
-    <nav class="main-nav"><a href="?page=home">Home</a><a href="?page=games">Games</a><a href="?page=profile">Profile</a><a href="?page=leaderboard">Ranks</a><a href="?page=friends">Friends</a><a href="?page=store">Store</a><a href="?page=settings">Settings</a></nav>
-    <div class="top-actions">
-      <button class="player-chip" id="playerButton" aria-label="Open player profile"><span class="avatar-mini" id="avatarMini">P</span><span><b id="navPlayerName">GUEST PLAYER</b><small id="navPlayerLevel">LEVEL 1</small></span></button>
-      <button class="sound-toggle" id="soundToggle" aria-label="Enable background music and sound effects" aria-pressed="false">♫ <span>Sound off</span></button><label class="volume-wrap" aria-label="Music volume"> <span>VOL</span><input class="music-volume" id="musicVolume" type="range" min="0" max="100" value="38" aria-label="Music volume"></label>
+<div class="ambient"></div>
+<header class="topbar">
+  <a class="brand" href="#" data-page="home"><span class="brand-mark">P</span><span>PHANTOM<span class="gold"> WORLD</span><small>ENTER THE UNKNOWN. RULE THE GAME.</small></span></a>
+  <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+  <nav id="nav">
+    <button data-page="home" class="nav-link active">Home</button>
+    <button data-page="games" class="nav-link">Games</button>
+    <button data-page="profile" class="nav-link">Profile</button>
+    <button data-page="leaderboard" class="nav-link">Leaderboard</button>
+    <button data-page="store" class="nav-link">Store</button>
+    <button data-page="settings" class="nav-link">Settings</button>
+  </nav>
+</header>
+<main>
+<section id="home" class="page active">
+  <div class="hero">
+    <div class="hero-copy"><div class="eyebrow">THE NEXT LEVEL STARTS HERE</div><h1>ENTER THE<br><span class="gold">UNKNOWN.</span></h1>
+      <p>Choose your game. Build your legacy. Rule the Phantom World.</p>
+      <button class="primary" data-page="games">EXPLORE GAMES <span>↗</span></button>
+      <div class="hero-stats"><div><b id="homeLevel">01</b><small>PLAYER LEVEL</small></div><div><b id="homeCoins">250</b><small>PHANTOM COINS</small></div><div><b id="homeWins">0</b><small>VICTORIES</small></div></div>
     </div>
-  </header>
-
-  <main>
-    <section class="hero" id="home">
-      <div class="hero-copy">
-        <div class="eyebrow"><span></span> THE ULTIMATE ARCADE EXPERIENCE</div>
-        <h1>ENTER THE<br><em>UNKNOWN.</em></h1>
-        <p class="hero-sub">A world beyond ordinary. Choose your game, test your skills, and make your mark.</p>
-        <div class="hero-actions"><a class="btn btn-gold" href="#games">EXPLORE GAMES <span>↗</span></a><button class="btn btn-ghost" id="quickPlay">QUICK PLAY</button></div>
-        <div class="hero-stats"><div><b>05</b><span>ARCADE GAMES</span></div><i></i><div><b id="heroXp">0</b><span>YOUR XP</span></div><i></i><div><b id="heroLevel">01</b><span>PLAYER LEVEL</span></div></div>
-      </div>
-      <div class="hero-art" aria-label="Decorative golden phantom emblem">
-        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
-        <div class="sigil"><div class="sigil-inner">P</div><span class="sigil-star star-a">✦</span><span class="sigil-star star-b">✧</span></div>
-        <div class="art-caption"><span>EST. MMXXVI</span><span>PLAY WITHOUT LIMITS</span></div>
-      </div>
-      <div class="scroll-note">SCROLL TO DISCOVER <span>↓</span></div>
-    </section>
-
-    <section class="player-dashboard" id="playerDashboard">
-      <div class="dashboard-head"><div><div class="eyebrow"><span></span> YOUR PHANTOM PROFILE</div><h2>PLAYER <em>STATUS</em></h2></div><button class="text-action" id="editProfile">EDIT PROFILE ↗</button></div>
-      <div class="dashboard-grid">
-        <div class="profile-card"><div class="profile-avatar" id="profileAvatar">P</div><div class="profile-main"><span class="profile-label">CURRENT PLAYER</span><h3 id="profileName">GUEST PLAYER</h3><p id="profileTitle">Rookie Explorer</p><div class="xp-track"><span id="xpBar"></span></div><small id="xpText">0 / 100 XP TO LEVEL 2</small></div><div class="level-orb"><b id="profileLevel">1</b><small>LEVEL</small></div></div>
-        <div class="mini-stat"><span>PHANTOM COINS</span><b id="coinCount">0</b><small>Earn coins by playing</small></div>
-        <div class="mini-stat"><span>MATCHES PLAYED</span><b id="matchCount">0</b><small>Your arcade journey</small></div>
-        <div class="mini-stat"><span>DAILY STREAK</span><b id="streakCount">1 <i>DAY</i></b><small id="streakNote">Keep your streak alive</small></div>
-      </div>
-      <div class="mission-row"><div><span class="profile-label">DAILY MISSION</span><b id="missionTitle">Play 2 arcade rounds</b><small id="missionProgress">0 / 2 rounds completed</small></div><div class="mission-track"><span id="missionBar"></span></div><span class="mission-reward">+25 XP</span></div>
-      <div class="achievement-row"><span class="profile-label">ACHIEVEMENTS</span><div id="achievementList" class="achievement-list"><span class="achievement locked">✦ First Steps</span><span class="achievement locked">♛ Vault Keeper</span><span class="achievement locked">⚡ Quick Hands</span></div></div>
-    </section>
-
-    <section class="games-section" id="games">
-      <div class="section-heading"><div><div class="eyebrow"><span></span> PICK YOUR CHALLENGE</div><h2>THE <em>GAME VAULT</em></h2></div><p>Four doors. Countless rematches.<br>Which world will you enter?</p></div>
-      <div class="game-grid">
-        <article class="game-card featured" data-game="tictactoe"><div class="card-top"><span>01 / STRATEGY</span><span class="status">PLAY NOW</span></div><div class="game-icon icon-ttt">×<small>○</small></div><h3>TIC TAC TOE</h3><p>Outsmart your opponent. Every move matters.</p><button class="card-link">ENTER GAME <span>↗</span></button></article>
-        <article class="game-card" data-game="snake"><div class="card-top"><span>02 / ARCADE</span><span class="status">PLAY NOW</span></div><div class="game-icon icon-snake">〰</div><h3>PHANTOM SNAKE</h3><p>Collect, grow, and survive for the high score.</p><button class="card-link">ENTER GAME <span>↗</span></button></article>
-        <article class="game-card" data-game="memory"><div class="card-top"><span>03 / MEMORY</span><span class="status">PLAY NOW</span></div><div class="game-icon icon-memory">◇</div><h3>MEMORY VAULT</h3><p>Find every matching pair with fewer moves.</p><button class="card-link">ENTER GAME <span>↗</span></button></article>
-        <article class="game-card" data-game="reaction"><div class="card-top"><span>04 / SPEED</span><span class="status">PLAY NOW</span></div><div class="game-icon icon-reaction">⚡</div><h3>REACTION RUSH</h3><p>Wait for the signal. Tap fast. Beat your best.</p><button class="card-link">ENTER GAME <span>↗</span></button></article>
-        <article class="game-card ludo-card" data-game="ludo"><div class="card-top"><span>05 / CLASSIC</span><span class="status">NEW GAME</span></div><div class="game-icon icon-ludo">🎲</div><h3>PHANTOM LUDO</h3><p>Roll the dice, race your tokens, and rule the board.</p><button class="card-link">PLAY LUDO <span>↗</span></button></article>
-      </div>
-    </section>
-
-    <section class="about-section" id="about"><div class="about-symbol">✦</div><div><div class="eyebrow"><span></span> THE PHANTOM CODE</div><h2>PLAY BOLD.<br><em>STAY LEGENDARY.</em></h2><p>PHANTOM WORLD is your personal arcade — built for quick challenges, friendly rivalries, and new high scores. The vault is open. Make every move count.</p></div></section>
-    <section class="route-page" id="leaderboardPage"><div class="eyebrow"><span></span> THE HALL OF FAME</div><h2>PLAYER <em>RANKINGS</em></h2><p class="route-intro">Your local player stats are shown here. A real worldwide leaderboard will need the online backend connection.</p><div class="rank-panel"><div class="rank-row rank-head"><span>RANK</span><span>PLAYER</span><span>LEVEL</span><span>XP</span></div><div class="rank-row"><b># LOCAL</b><span id="rankPlayer">GUEST PLAYER</span><span id="rankLevel">1</span><strong id="rankXp">0</strong></div></div></section>
-    <section class="route-page" id="friendsPage"><div class="eyebrow"><span></span> YOUR CREW</div><h2>PHANTOM <em>FRIENDS</em></h2><div class="feature-panel"><div class="feature-symbol">♧</div><h3>FRIENDS & ONLINE PLAY</h3><p>Friend requests, invites and live multiplayer are planned for the online backend upgrade. Your current games remain playable locally.</p><span class="feature-status">ONLINE FEATURES — NOT CONNECTED YET</span></div></section>
-    <section class="route-page" id="storePage"><div class="eyebrow"><span></span> PERSONALISE YOUR REALM</div><h2>PHANTOM <em>STORE</em></h2><div class="store-grid"><article class="store-item"><div class="store-art gold-art">✦</div><h3>GOLDEN AURA</h3><p>Premium gold profile theme</p><span>COMING SOON</span></article><article class="store-item"><div class="store-art purple-art">☾</div><h3>SHADOW EMBLEM</h3><p>Purple phantom avatar</p><span>COMING SOON</span></article><article class="store-item"><div class="store-art silver-art">♛</div><h3>ROYAL CREST</h3><p>Legendary profile badge</p><span>COMING SOON</span></article></div></section>
-    <section class="route-page" id="settingsPage"><div class="eyebrow"><span></span> CONTROL YOUR EXPERIENCE</div><h2>GAME <em>SETTINGS</em></h2><div class="settings-panel"><div><b>BACKGROUND MUSIC</b><p>Use the music button in the top bar to play or pause the original Phantom melody.</p></div><div><b>MUSIC VOLUME</b><p>Adjust the volume with the slider in the top bar.</p></div><div><b>PLAYER DATA</b><p>Your guest profile and progress are stored on this device in this browser.</p></div></div></section>
-  </main>
-
-  <footer><a class="brand" href="#home"><span class="brand-mark">P</span><span>PHANTOM<span class="gold"> WORLD</span></span></a><span>ENTER THE UNKNOWN. RULE YOUR GAME.</span><a class="instagram-link" href="https://www.instagram.com/xabhi.xvn/" target="_blank" rel="noopener noreferrer" aria-label="Visit PHANTOM WORLD on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle class="instagram-dot" cx="17.5" cy="6.8" r="1"></circle></svg><span>@xabhi.xvn</span></a><span>© 2026 PHANTOM WORLD</span></footer>
-
-  <div class="profile-backdrop" id="profileModal" aria-hidden="true">
-    <section class="profile-dialog" role="dialog" aria-modal="true" aria-labelledby="profileDialogTitle">
-      <button class="close-modal" id="closeProfile" aria-label="Close profile">×</button>
-      <div class="modal-kicker">IDENTITY / PLAYER SETUP</div><h2 id="profileDialogTitle">CREATE YOUR <em>LEGEND</em></h2>
-      <label for="usernameInput">PLAYER USERNAME</label><input class="field profile-input" id="usernameInput" maxlength="18" autocomplete="nickname" placeholder="Choose a username">
-      <label>CHOOSE YOUR AVATAR</label><div class="avatar-choices" id="avatarChoices"><button type="button" class="avatar-choice selected" data-avatar="P">P</button><button type="button" class="avatar-choice" data-avatar="✦">✦</button><button type="button" class="avatar-choice" data-avatar="♛">♛</button><button type="button" class="avatar-choice" data-avatar="☾">☾</button><button type="button" class="avatar-choice" data-avatar="⚡">⚡</button></div>
-      <p class="game-info">Your guest profile is saved on this device. No social login or account password is required.</p><button class="game-btn profile-save" id="saveProfile">SAVE PLAYER PROFILE</button>
-    </section>
+    <div class="hero-art"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="phantom-emblem">P</div><div class="hero-caption">PHANTOM<br><b>WORLD</b></div></div>
   </div>
-
-  <div class="modal-backdrop" id="gameModal" aria-hidden="true">
-    <section class="game-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <button class="close-modal" id="closeModal" aria-label="Close game">×</button>
-      <div class="modal-kicker">PHANTOM ARCADE / LIVE SESSION</div><h2 id="modalTitle">GAME TITLE</h2>
-      <div id="gameArea"></div>
-    </section>
+  <div class="section-head"><div><span class="eyebrow">YOUR ARENA</span><h2>Featured games</h2></div><button class="text-btn" data-page="games">VIEW ALL ↗</button></div>
+  <div class="game-grid">
+    <article class="game-card featured" data-open-game="ludo"><div class="game-art ludo-art">🎲</div><div><span class="tag">FEATURED</span><h3>Phantom Ludo</h3><p>Roll. Race. Capture. Win.</p><button class="small-btn" data-open-game="ludo">PLAY NOW</button></div></article>
+    <article class="game-card"><div class="game-art snake-art">🐍</div><div><h3>Phantom Snake</h3><p>Grow longer. Beat your best.</p><button class="small-btn" data-open-game="snake">PLAY</button></div></article>
+    <article class="game-card"><div class="game-art memory-art">🧠</div><div><h3>Memory Vault</h3><p>Test your memory.</p><button class="small-btn" data-open-game="memory">PLAY</button></div></article>
+    <article class="game-card"><div class="game-art reaction-art">⚡</div><div><h3>Reaction Rush</h3><p>How fast are your reflexes?</p><button class="small-btn" data-open-game="reaction">PLAY</button></div></article>
+    <article class="game-card"><div class="game-art tic-art">✕ ○</div><div><h3>Tic Tac Toe</h3><p>Challenge the computer or a friend.</p><button class="small-btn" data-open-game="tic">PLAY</button></div></article>
   </div>
-  <script src="script.js"></script>
-</body>
-</html>
+</section>
+<section id="games" class="page">
+  <div class="page-title"><span class="eyebrow">PICK YOUR BATTLE</span><h1>THE <span class="gold">GAMES</span></h1><p>Every match adds to your Phantom journey.</p></div>
+  <div class="game-grid all-games">
+    <article class="game-card"><div class="game-art ludo-art">🎲</div><div><span class="tag">4 PLAYER CLASSIC</span><h3>Phantom Ludo</h3><p>Four colours, four tokens each, safe squares and captures.</p><button class="small-btn" data-open-game="ludo">OPEN GAME</button></div></article>
+    <article class="game-card"><div class="game-art tic-art">✕ ○</div><div><h3>Tic Tac Toe</h3><p>Quick strategy showdown.</p><button class="small-btn" data-open-game="tic">OPEN GAME</button></div></article>
+    <article class="game-card"><div class="game-art snake-art">🐍</div><div><h3>Phantom Snake</h3><p>Collect points and avoid yourself.</p><button class="small-btn" data-open-game="snake">OPEN GAME</button></div></article>
+    <article class="game-card"><div class="game-art memory-art">🧠</div><div><h3>Memory Vault</h3><p>Match every pair.</p><button class="small-btn" data-open-game="memory">OPEN GAME</button></div></article>
+    <article class="game-card"><div class="game-art reaction-art">⚡</div><div><h3>Reaction Rush</h3><p>Tap when the signal turns green.</p><button class="small-btn" data-open-game="reaction">OPEN GAME</button></div></article>
+  </div>
+</section>
+<section id="profile" class="page">
+ <div class="page-title"><span class="eyebrow">YOUR IDENTITY</span><h1>PLAYER <span class="gold">PROFILE</span></h1></div>
+ <div class="profile-panel"><div class="avatar">P</div><div><h2 id="profileName">Phantom Player</h2><p>Rookie of the Phantom World</p><label>PLAYER LEVEL <b id="profileLevel">1</b></label><div class="xp-track"><i id="xpBar"></i></div><small id="xpText">0 / 100 XP</small></div></div>
+ <div class="metric-grid"><div class="metric"><b id="pWins">0</b><span>WINS</span></div><div class="metric"><b id="pMatches">0</b><span>MATCHES</span></div><div class="metric"><b id="pCoins">250</b><span>COINS</span></div><div class="metric"><b id="pBest">0</b><span>BEST SCORE</span></div></div>
+ <div class="panel"><h3>Update player name</h3><div class="inline-form"><input id="nameInput" maxlength="18" placeholder="Enter player name"><button class="primary" id="saveName">SAVE</button></div></div>
+</section>
+<section id="leaderboard" class="page">
+ <div class="page-title"><span class="eyebrow">THE HALL OF FAME</span><h1>LOCAL <span class="gold">LEADERBOARD</span></h1><p>Scores saved on this device.</p></div>
+ <div class="panel"><div class="leader-row leader-head"><span>RANK</span><span>PLAYER</span><span>WINS</span><span>XP</span></div><div id="leaderRows"></div></div>
+</section>
+<section id="store" class="page">
+ <div class="page-title"><span class="eyebrow">CUSTOMISE YOUR JOURNEY</span><h1>PHANTOM <span class="gold">STORE</span></h1><p>Spend coins on profile themes.</p></div>
+ <div class="store-grid"><article class="store-item"><div class="skin-preview purple">P</div><h3>Void Purple</h3><p>Dark purple player theme</p><button class="small-btn" data-buy="purple" data-cost="100">BUY · 100 COINS</button></article><article class="store-item"><div class="skin-preview goldskin">P</div><h3>Royal Gold</h3><p>Classic Phantom gold theme</p><button class="small-btn" data-buy="gold" data-cost="150">BUY · 150 COINS</button></article><article class="store-item"><div class="skin-preview ice">P</div><h3>Ice Phantom</h3><p>Cool blue player theme</p><button class="small-btn" data-buy="ice" data-cost="200">BUY · 200 COINS</button></article></div>
+</section>
+<section id="settings" class="page">
+ <div class="page-title"><span class="eyebrow">MAKE IT YOURS</span><h1>GAME <span class="gold">SETTINGS</span></h1></div>
+ <div class="panel settings-list"><div><div><b>Background music</b><small>Original generated ambient melody</small></div><label class="switch"><input type="checkbox" id="musicToggle"><span></span></label></div><div><div><b>Sound effects</b><small>Button and game sounds</small></div><label class="switch"><input type="checkbox" id="sfxToggle" checked><span></span></label></div><div><div><b>Player name</b><small>Change it in Profile</small></div><button class="small-btn" data-page="profile">PROFILE</button></div><div><div><b>Instagram</b><small>@xabhi.xvn</small></div><a class="small-btn" href="https://instagram.com/xabhi.xvn" target="_blank" rel="noopener">OPEN ↗</a></div></div>
+ <p class="fineprint">PHANTOM WORLD is a browser game collection. Progress is stored locally on this device.</p>
+</section>
+<section id="play" class="page">
+ <div class="play-top"><button class="text-btn" data-page="games">← BACK TO GAMES</button><span class="eyebrow">PHANTOM ARENA</span></div>
+ <div id="gameMount"></div>
+</section>
+</main>
+<div class="toast" id="toast"></div>
+<div class="modal-backdrop" id="modal"><div class="modal"><button class="modal-x" id="modalX">×</button><div class="modal-icon">✦</div><h2 id="modalTitle">COMING SOON</h2><p id="modalText">This feature is still in development.</p><button class="primary" id="modalOk">GOT IT</button></div></div>
+<footer><span>© 2026 PHANTOM WORLD</span><span>BUILT TO PLAY · MADE TO RULE</span><a href="https://instagram.com/xabhi.xvn" target="_blank" rel="noopener">@xabhi.xvn ↗</a></footer>
+<script src="script.js"></script>
+</body></html>
